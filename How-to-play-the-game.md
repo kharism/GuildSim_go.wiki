@@ -87,5 +87,7 @@ Cards in hand:
 if you want to end your turn input empty string. On end of turn you will take damage accordingly, and whatever resource you have except reputation and money will be reset to 0. Then on the start of new turn you draw 5 cards. It is good idea to play as many card as you can.
 
 ### GUI
-![](https://github.com/kharism/GuildSim_go/blob/main/img/main_game.png)
+![](https://github.com/kharism/GuildSim_go/blob/main/img/ui.png)
 Same thing as above, you now use mouse and left click to play/defeat/recruit/explore card and right click to see details
+#### Card
+![](https://github.com/kharism/GuildSim_go/blob/main/img/card.png)
