@@ -1,96 +1,31 @@
 ## How to play
+### Objective
+Objective of the game is to defeat the boss monster of each act. The player will play and draft hero cards, explore area, defeat monster to get into boss monster. Hero played will generate resource for player, or do something advantageous to the player. Exploring area will unlock stronger heroes, monsters, and more difficult area. And monsters will hurt player each turn if you have it on center row.
 
-### TextUI
-Run the program and you should see something like this
-```
-Resource
-HP: 60
-Cards In center Row:
-[] RookieNurse (Hero) [Exploration:1]:Heal 2 Hp
-[] GoblinMonster (Mons) [Combat:1]:1 dmg per turn, Reward: 1 Reputation
-[] GoblinMonster (Mons) [Combat:1]:1 dmg per turn, Reward: 1 Reputation
-[] GoblinMonster (Mons) [Combat:1]:1 dmg per turn, Reward: 1 Reputation
-[] GoblinMonster (Mons) [Combat:1]:1 dmg per turn, Reward: 1 Reputation
-Cards in hand:
-[0] RookieCombatant []:Add 1 Combat point
-[1] RookieAdventurer []:Add 1 exlporation point
-[2] RookieCombatant []:Add 1 Combat point
-[3] RookieAdventurer []:Add 1 exlporation point
-[4] RookieAdventurer []:Add 1 exlporation point
+The player will have HP and each turn some monsters on center field will inflict damage to player, dealing damage. If HP goes to 0, it is game over.
 
-<prompt>
-```
-- HP is your hit point, when it goes to 0 you loose.
+### UI and Flow of the game
+![](https://github.com/kharism/GuildSim_go/blob/main/img/ui.jpg
+- at start draw 5 cards from center deck and put them on top of row. Also draw 5 cards from main deck to their hand
+- player then can do these things
+  - play hero cards. just left click on card on the hand to play it and move it to cards played zone. Playing hero card will generate you resource to pay cost for either recruit/defeat/explore cards in center row.
+  - explore area card. You'll need to have enough resource to explore card
+  - defeat monster card. You'll need to have enought resource to defeat monster. Some monster are recruitable if you can pay it's cost.
+  - recruit hero card. You'll need to have enought resource to defeat monster.
+  - use item. left click on item icon on top left screen to show what items you have. You can use item by left click on the item and click ok. Some item are not usable and only provide bonus eff in passive manner
+  - look at what cards on deck and discard/cooldown pile. TO do this right click on the main deck or cooldown box. Note that cards on main deck are shuffled.
+- once player feels enough move has been made, player click on the end turn button. This will 
+  - send all card on hand and played list to discard/cooldown pile
+  - remove all exploration and combat point
+  - execute on punish event on monster on center row or player's hand/played list. If player have block point each damage will reduce the block point instead. If no block point exists, then the player takes damage to their HP instead.
+  - remove the remaining block point if there are some remains
+- starts a new turn
 
-- cards in center row is available hero to recruit, monster to defeat, and area to explore. use 'qwerty' to pick which card to recruit/defeat/explore. 
+If by the player does not recruit or defeat or explore or disarm any card from center row in a turn, then all cards on center row will be shuffled into center deck then draw 5 new cards. This happened after removing all exploration/combat point and before execute punish. So the new cards will be the one that do punishing. Use it as a way to escape from unfavorable scenario (this is gambling you can get into even less favorable scenario)
 
-The format of the cards on the Center row is [\<key to interact>] \<card name> (\<card type>) [\<card cost>]: <card eff/desc>
-
-for example from the view above:
-```
-[] RookieNurse (Hero) [Exploration:1]:Heal 2 Hp
-```
-means the card Hero RookieNurse has cost exploration point of 1, and can heal 2Hp when played from hand. We don't have enough resource to recruit it since it has empty square bracket. Once we have enough resource the square bracket will have something inside to indicate which key you need to input to recruit the hero, explore the area or defeat the monster.
-
-Explored area and defeated monsters will be banished, but recruited hero will be sent to cooldown/discard pile. Cards will be moved from discard pile to deck when the deck run out of cards.
-
-cards in hand is card in your hand, input number 0-4 to play the card. or input 'A' to play all cards from hand, from the largest index to index 0.
-
-after you play some cards the screen will turn into something like 
-```
-Resource
-HP: 60 Combat:2 Exploration:3
-Cards In center Row:
-[q] RookieNurse (Hero) [Exploration:1]:Heal 2 Hp
-[w] GoblinMonster (Mons) [Combat:1]:1 dmg per turn, Reward: 1 Reputation
-[e] GoblinMonster (Mons) [Combat:1]:1 dmg per turn, Reward: 1 Reputation
-[r] GoblinMonster (Mons) [Combat:1]:1 dmg per turn, Reward: 1 Reputation
-[t] GoblinMonster (Mons) [Combat:1]:1 dmg per turn, Reward: 1 Reputation
-Cards in hand:
-<prompt>
-```
-as you can see the square bracket has letter in them. indicating you can interact with some of the cards. This is due to you have generated resource which you can see on the right side of HP.
-```
-Resource
-HP: 60 Combat:2 Exploration:3
-```
-in this situation we have 3 exploration and 2 combat point. We then distribute the point to recruit hero or defeat monster accordingly. If we input q, then we can see RookieNurse is replaced by something else, probably something like
-```
-Resource
-HP: 60 Combat:2 Exploration:2
-Cards In center Row:
-[q] GoblinMonster (Mons) [Combat:1]:1 dmg per turn, Reward: 1 Reputation
-[w] GoblinMonster (Mons) [Combat:1]:1 dmg per turn, Reward: 1 Reputation
-[e] GoblinMonster (Mons) [Combat:1]:1 dmg per turn, Reward: 1 Reputation
-[r] GoblinMonster (Mons) [Combat:1]:1 dmg per turn, Reward: 1 Reputation
-[t] GoblinMonster (Mons) [Combat:1]:1 dmg per turn, Reward: 1 Reputation
-Cards in hand:
-```
-Now we spent 1 exploration to recruit rookienurse and it now sit in our discard/cooldown pile, waiting for our player deck to empty.
-
-since we have a lot of GoblinMonster, and combat point we should defeat some of them. A monster can do something nasty on our endphase if not dealt with immediately. As you can see on goblin monster, each of them can inflict 1 damage to us. We spent 2 of our combat point to deals with them and reduce the possible damage to ourself into only taking 3 instead of 5.
-
-After defeated 2 of them we should have something like
-
-```
-Resource
-HP: 60 Combat:0 Exploration:2 Reputation:2
-Cards In center Row:
-[] GoblinSmallLairArea (Area) [Exploration:3]:Reward: 100Money and 2 Reputation also shuffle goblinwolfraider into center deck
-[w] RookieNurse (Hero) [Exploration:1]:Heal 2 Hp
-[] GoblinMonster (Mons) [Combat:1]:1 dmg per turn, Reward: 1 Reputation
-[] GoblinMonster (Mons) [Combat:1]:1 dmg per turn, Reward: 1 Reputation
-[] GoblinMonster (Mons) [Combat:1]:1 dmg per turn, Reward: 1 Reputation
-Cards in hand:
-```
-
-if you want to end your turn input empty string. On end of turn you will take damage accordingly, and whatever resource you have except reputation and money will be reset to 0. Then on the start of new turn you draw 5 cards. It is good idea to play as many card as you can.
-
-### GUI
-![](https://github.com/kharism/GuildSim_go/blob/main/img/ui.jpg)
-Same thing as above, you now use mouse and left click to play/defeat/recruit/explore card and right click to see details
 #### Card
 ![](https://github.com/kharism/GuildSim_go/blob/main/img/card.jpg)
+
 #### How to read cards
 cards from hand will do as many thing as it can. Like for example Pyro Knight will mention
 ``` Gain 2 combat point and discard 1 card```
