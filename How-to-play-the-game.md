@@ -91,3 +91,16 @@ if you want to end your turn input empty string. On end of turn you will take da
 Same thing as above, you now use mouse and left click to play/defeat/recruit/explore card and right click to see details
 #### Card
 ![](https://github.com/kharism/GuildSim_go/blob/main/img/card.jpg)
+#### How to read cards
+cards from hand will do as many thing as it can. Like for example Pyro Knight will mention
+``` Gain 2 combat point and discard 1 card```
+this means gaining combat will happened first then player will discard 1 card. If you don't have any card on your hand, then you just gain 2 combat without discarding any card.
+
+now for other example rookie mage
+```Discard 1 card then draw 2 cards```
+this means in order to draw 2 cards, you need to discard 1 card first. If you can't discard 1 card then you don't get to draw.
+
+#### Item
+Since version v0.1.0alpha I add Item mechanic. Relic that is non-consumable and gives permanent buff, and potion, consumable 1 time use item. Left click on item icon to see what you have at the moment.
+#### overlay
+Some card in center row will have overlay mechanic on them. This mechanic will stack 1 or more cards on top of base card. In order to interact (defeat/recruit/disarm) with the base card you need to pay cost of the top card first. If the stack has punishment, then the base cards will do it's punishment and followed by the top card of the stack.
